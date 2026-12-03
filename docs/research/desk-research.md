@@ -15,9 +15,11 @@ Khatabook describes a digital ledger with payment reminders, stock, bills, and r
 
 Therefore, ProofFlow must not position itself as another khata, invoice, or payment-reminder app.
 
+The second scan also found substantial overlap with broader service-business tools. Bonsai supports proposals defining scope, timeline, and budget, which clients can accept by URL. [Source](https://help.hellobonsai.com/en/articles/5616844-all-about-proposals) Better Proposals offers a client acceptance action and digital signatures. [Source](https://help.betterproposals.io/en/articles/9104388-editing-the-acceptance-block) HoneyBook presents an end-to-end client workflow including agreements, project management, files, payment reminders, and client actions. [Source](https://help.honeybook.com/en/articles/9124063-set-up-your-business-process-in-honeybook)
+
 ## Product gap to validate
 
-The working hypothesis is that small service providers need a client-readable record of scope, revisions, delivery, and milestone acceptance before a payment follow-up begins. We have not yet proven that users will adopt this workflow, that clients will approve it, or that existing approval tools fail them.
+The working hypothesis is no longer that approval software does not exist. The narrower question is whether a specific underserved segment rejects existing systems as too heavy, expensive, or client-unfriendly, and would adopt a minimal, zero-account workflow for scope changes and milestone acceptance. We have not proven that users will adopt this workflow, that clients will approve it, or that existing approval tools fail them.
 
 ## Research risks
 
@@ -25,6 +27,7 @@ The working hypothesis is that small service providers need a client-readable re
 - Prospects may refuse to ask clients to use another link.
 - The target segment may be too broad; one service type may show a sharper need.
 - Approval records may have perceived legal implications. ProofFlow must never claim legal enforceability.
+- The proposed product may not be differentiated enough to justify building; a pivot is a valid outcome.
 
 ## Next evidence required
 
