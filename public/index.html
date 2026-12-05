@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A local-first validation prototype for clear client-work records.">
+    <title>ProofFlow — shared client-work records</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip" href="#project-detail">Skip to project record</a>
+    <header><div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>ProofFlow</span><small>validation prototype</small></div><div class="header-actions"><button class="text-button" id="load-demo">Load demo</button><button class="primary" id="open-new-project">New project</button></div></header>
+    <main><aside><div><p class="eyebrow">Your records</p><h1>One shared project truth.</h1></div><nav id="project-list" aria-label="Projects"></nav><div class="privacy"><strong>Private by design</strong><p>Records stay in this browser. This prototype does not collect payments, send messages, or make legal claims.</p><button class="text-button danger" id="clear-local">Clear local data</button></div></aside><article id="project-detail" tabindex="-1"></article></main>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="new-project"><form method="dialog" id="new-project-form"><div class="dialog-header"><div><p class="eyebrow">New record</p><h2>Create a project</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><p id="project-error" class="form-error" role="alert"></p><label>Project name<input name="title" required autocomplete="off" placeholder="e.g. Website refresh"></label><label>Client or team<input name="client" required autocomplete="off" placeholder="e.g. Northstar Studio"></label><label>Agreed scope<textarea name="scope" required placeholder="What is included, and what is not?"></textarea></label><label>First milestone<input name="milestone" required autocomplete="off" placeholder="e.g. Homepage design review"></label><div class="dialog-actions"><button value="cancel">Cancel</button><button class="primary" value="default">Create record</button></div></form></dialog>
+    <dialog id="action-dialog"><form method="dialog" id="action-form"><div class="dialog-header"><h2 id="action-title"></h2><button class="icon-button" value="cancel" aria-label="Close">×</button></div><p id="action-error" class="form-error" role="alert"></p><label>Timeline note<textarea id="action-note" name="note" required></textarea></label><div class="dialog-actions"><button value="cancel">Cancel</button><button class="primary" id="action-submit" value="default"></button></div></form></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

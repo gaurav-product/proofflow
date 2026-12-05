@@ -1,15 +1,15 @@
 # Lifecycle evidence
 
-This folder will record evidence as it is produced. It must not be backfilled with invented events.
+This index distinguishes recorded evidence from planned work.
 
-| Stage | Evidence to add |
-| --- | --- |
-| Understand | Research protocol, anonymised findings, problem decision |
-| Plan | User journeys, prototype, architecture, success metrics |
-| Build | Linked commits and implementation notes |
-| Test | Commands, results, and coverage/behaviour evidence |
-| Review | Pull request, review findings, and resolution |
-| Document | README, setup, privacy, and limitations review |
-| Ship | Release, deployment URL, and release checklist |
-| Automate | Working CI and any justified scheduled check |
+| Challenge stage | Recorded artifact | Status |
+| --- | --- | --- |
+| Understand | `../research/discovery-protocol.md`, `../research/desk-research.md`, `../research/recruitment-kit.md` | Recruitment underway; no invented interview findings. |
+| Plan | `../product-charter.md`, `../roadmap.md`, `../architecture.md` | Documented. |
+| Build | `build.md` | Validation prototype implemented. |
+| Test | `test.md` | Domain tests and build passed; browser check limited. |
+| Review | `review.md` | Internal review recorded. |
+| Document | `../../README.md`, `../../AGENTS.md`, `../architecture.md` | Documented. |
+| Ship | `release.md` | Live deployment remains open. |
+| Automate | `../../.github/workflows/ci.yml` | CI configured; first remote run pending. |
 

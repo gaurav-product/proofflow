@@ -4,7 +4,26 @@ ProofFlow is a research-stage product exploring a simpler way for independent se
 
 ## Status
 
-This repository deliberately starts with discovery evidence rather than unvalidated application code. We will build only if real user research supports the problem and prototype testing validates the proposed workflow.
+This repository deliberately starts with discovery evidence rather than unvalidated product claims. It now includes a **local-first validation prototype** of the proposed workflow; it is not evidence that the hypothesis has been proven. Interviews and usability tests still determine whether it should become a product.
+
+## Run the prototype
+
+Requires Node 22.6+ (no dependency installation is needed):
+
+```bash
+npm run build
+npm start
+```
+
+Open `http://localhost:4173`. Use **Load demo** to explore safe sample data; records you create stay only in that browser's local storage. To run the domain tests:
+
+```bash
+npm test
+```
+
+## Current prototype boundary
+
+The prototype supports one project timeline: create a scope record, log and resolve a change, record delivery, and then record a client confirmation. It does not send messages, accept payments, collect personal data, claim legal enforceability, or share data with external services.
 
 ## Proposed user journey
 
@@ -25,4 +44,8 @@ Read [the discovery protocol](docs/research/discovery-protocol.md), [the product
 ## Privacy
 
 The intended first release is local-first and uses demonstration data by default. Do not add real client data, credentials, or private interview recordings to this repository.
+
+## Project evidence
+
+The lifecycle evidence index lives in [`docs/evidence/README.md`](docs/evidence/README.md). For implementation detail, read the [architecture](docs/architecture.md), [test evidence](docs/evidence/test.md), and [release checklist](docs/evidence/release.md). The repository deliberately records what remains unvalidated rather than filling gaps with claims.
 
