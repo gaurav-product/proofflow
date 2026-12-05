@@ -31,6 +31,25 @@ test('requires delivery before approval and records a valid end-to-end journey',
   assert.equal(approveProject(project).error, 'This project is already approved.');
 });
 
+test('keeps a newer change request open after an earlier change was resolved', () => {
+  const { project } = createProject(input);
+  addChange(project, 'First requested change.');
+  resolveChange(project, 'First change resolved.');
+  addChange(project, 'Second requested change.');
+  assert.equal(projectStatus(project).label, 'Change needs a decision');
+  assert.equal(recordDelivery(project, 'Preview shared.').error, 'Resolve the open change request before recording delivery.');
+  project.events.push({ id: 'delivery', type: EVENTS.deliveryRecorded, at: new Date().toISOString(), note: 'Earlier delivery.' });
+  assert.equal(approveProject(project).error, 'Resolve the open change request before recording approval.');
+});
+
+test('prevents orphan resolutions and later edits to an approved record', () => {
+  const { project } = createProject(input);
+  assert.equal(resolveChange(project, 'Nothing to resolve.').error, 'There is no open change request to resolve.');
+  recordDelivery(project, 'Preview shared.');
+  approveProject(project);
+  assert.equal(addChange(project, 'A late request.').error, 'This project is approved and its record is closed.');
+});
+
 test('does not add blank timeline facts', () => {
   const { project } = createProject(input);
   assert.equal(addChange(project, '   ').error, 'Describe the requested change before saving it.');

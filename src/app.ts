@@ -1,4 +1,4 @@
-import { EVENTS, addChange, approveProject, createProject, projectStatus, recordDelivery, resolveChange } from './domain.js';
+import { EVENTS, addChange, approveProject, createProject, hasPendingChange, isApproved, projectStatus, recordDelivery, resolveChange } from './domain.js';
 
 const storageKey = 'proofflow-projects-v1';
 let projects = loadProjects();
@@ -34,16 +34,17 @@ function renderDetail() {
   }
   const status = projectStatus(project);
   const deliveryExists = project.events.some((event) => event.type === EVENTS.deliveryRecorded);
-  const approved = status.label === 'Approved';
+  const approved = isApproved(project);
+  const pendingChange = hasPendingChange(project);
   detail.innerHTML = `<section class="detail-header"><div><p class="eyebrow">Shared project record</p><h2>${escapeHtml(project.title)}</h2><p class="muted">For ${escapeHtml(project.client)}</p></div><span class="badge ${status.tone}">${status.label}</span></section>
     <section class="scope"><h3>Agreed scope</h3><p>${escapeHtml(project.scope)}</p><div class="milestone"><span>Current milestone</span><strong>${escapeHtml(project.milestone)}</strong></div></section>
-    <section class="actions" aria-label="Record an update"><h3>Record the next fact</h3><div class="action-grid"><button data-action="change">Log a change</button><button data-action="resolve">Resolve a change</button><button data-action="delivery">Record delivery</button><button class="approve" data-action="approve" ${!deliveryExists || approved ? 'disabled' : ''}>Confirm approval</button></div><p class="helper">${approved ? 'Approval has been recorded. No legal or payment claim is made.' : 'Only record facts you are comfortable sharing with the client.'}</p></section>
+    <section class="actions" aria-label="Record an update"><h3>Record the next fact</h3><div class="action-grid"><button data-action="change" ${approved ? 'disabled' : ''}>Log a change</button><button data-action="resolve" ${!pendingChange || approved ? 'disabled' : ''}>Resolve a change</button><button data-action="delivery" ${pendingChange || approved ? 'disabled' : ''}>Record delivery</button><button class="approve" data-action="approve" ${!deliveryExists || pendingChange || approved ? 'disabled' : ''}>Record approval</button></div><p class="helper">${approved ? 'This prototype record is now closed. It makes no legal or payment claim.' : pendingChange ? 'Resolve the open change before delivery or approval can be recorded.' : 'Only record facts you are comfortable sharing with the client.'}</p></section>
     <section class="timeline"><h3>Timeline</h3><ol>${[...project.events].reverse().map((event) => `<li><div><strong>${eventLabel(event.type)}</strong><time>${formatDate(event.at)}</time><p>${escapeHtml(event.note)}</p></div></li>`).join('')}</ol></section>`;
   detail.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('click', () => openAction(button.dataset.action)));
 }
 function render() { renderProjectList(); renderDetail(); }
 function openAction(action) {
-  const labels = { change: ['Log a change request', 'What changed, or what did the client ask for?', 'Save change request'], resolve: ['Resolve a change request', 'What was agreed or declined?', 'Save resolution'], delivery: ['Record delivery', 'What did you deliver or share?', 'Record delivery'], approve: ['Confirm client approval', 'Optional short note for the record', 'Confirm approval'] };
+  const labels = { change: ['Log a change request', 'What changed, or what did the client ask for?', 'Save change request'], resolve: ['Resolve a change request', 'What was agreed or declined?', 'Save resolution'], delivery: ['Record delivery', 'What did you deliver or share?', 'Record delivery'], approve: ['Record an approval', 'Who confirmed the milestone and what did they confirm?', 'Record approval'] };
   const [title, placeholder, submit] = labels[action];
   document.querySelector('#action-title').textContent = title;
   document.querySelector('#action-note').placeholder = placeholder;

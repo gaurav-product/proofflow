@@ -32,25 +32,31 @@ export function createProject(input, now = new Date().toISOString()) {
 }
 
 export function addChange(project, request, now = new Date().toISOString()) {
+  if (isApproved(project)) return { error: 'This project is approved and its record is closed.' };
   if (!request?.trim()) return { error: 'Describe the requested change before saving it.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.changeRequested, at: now, note: request.trim() });
   return { project };
 }
 
 export function resolveChange(project, note, now = new Date().toISOString()) {
+  if (isApproved(project)) return { error: 'This project is approved and its record is closed.' };
+  if (!hasPendingChange(project)) return { error: 'There is no open change request to resolve.' };
   if (!note?.trim()) return { error: 'Record how the change was resolved.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.changeResolved, at: now, note: note.trim() });
   return { project };
 }
 
 export function recordDelivery(project, note, now = new Date().toISOString()) {
+  if (isApproved(project)) return { error: 'This project is approved and its record is closed.' };
+  if (hasPendingChange(project)) return { error: 'Resolve the open change request before recording delivery.' };
   if (!note?.trim()) return { error: 'Describe what was delivered.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.deliveryRecorded, at: now, note: note.trim() });
   return { project };
 }
 
 export function approveProject(project, note = 'Client confirmed the delivered milestone.', now = new Date().toISOString()) {
-  if (project.events.some((event) => event.type === EVENTS.approved)) return { error: 'This project is already approved.' };
+  if (isApproved(project)) return { error: 'This project is already approved.' };
+  if (hasPendingChange(project)) return { error: 'Resolve the open change request before recording approval.' };
   if (!project.events.some((event) => event.type === EVENTS.deliveryRecorded)) return { error: 'Record delivery before confirming approval.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.approved, at: now, note });
   return { project };
@@ -58,8 +64,20 @@ export function approveProject(project, note = 'Client confirmed the delivered m
 
 export function projectStatus(project) {
   const eventTypes = project.events.map((event) => event.type);
-  if (eventTypes.includes(EVENTS.approved)) return { label: 'Approved', tone: 'success' };
+  if (isApproved(project)) return { label: 'Approved', tone: 'success' };
+  if (hasPendingChange(project)) return { label: 'Change needs a decision', tone: 'attention' };
   if (eventTypes.includes(EVENTS.deliveryRecorded)) return { label: 'Awaiting approval', tone: 'warning' };
-  if (eventTypes.includes(EVENTS.changeRequested) && !eventTypes.includes(EVENTS.changeResolved)) return { label: 'Change needs a decision', tone: 'attention' };
   return { label: 'Scope recorded', tone: 'neutral' };
+}
+
+export function isApproved(project) {
+  return project.events.some((event) => event.type === EVENTS.approved);
+}
+
+export function hasPendingChange(project) {
+  return project.events.reduce((pending, event) => {
+    if (event.type === EVENTS.changeRequested) return true;
+    if (event.type === EVENTS.changeResolved) return false;
+    return pending;
+  }, false);
 }
