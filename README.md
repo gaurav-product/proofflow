@@ -23,6 +23,8 @@ npm test
 
 When GitHub Pages is enabled for this repository, the same verified build is deployed by `.github/workflows/pages.yml` on every push to `main`.
 
+**Live prototype:** https://gaurav-product.github.io/proofflow/
+
 ## Current prototype boundary
 
 The prototype supports one project timeline: create a scope record, log and resolve a change, record delivery, and then record a client confirmation. It does not send messages, accept payments, collect personal data, claim legal enforceability, or share data with external services.

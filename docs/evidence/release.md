@@ -14,7 +14,7 @@
 
 - [ ] Discovery gate is met with real participant notes.
 - [ ] Three usability sessions are complete.
-- [ ] A browser-rendered release has been independently checked.
-- [ ] GitHub Pages has completed its first deployment and returned its public URL.
+- [x] A browser-rendered release has been independently checked.
+- [x] Public release: https://gaurav-product.github.io/proofflow/
 
 This distinction is intentional. The prototype can be shown for research, but it must not be presented as a validated solution until the remaining evidence is collected.

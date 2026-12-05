@@ -7,6 +7,7 @@
 | `npm test` | Passed | 4 tests passed, 0 failed. |
 | `npm run build` | Passed | Static `dist/` output created. |
 | Local HTTP preview | Limited | The runtime reported a local server URL, but a separate execution boundary could not connect to `127.0.0.1:4173`; no browser-rendering claim is made. |
+| Deployed browser flow | Passed | On the public GitHub Pages deployment, loaded safe demo data, recorded delivery, and recorded approval. The status progressed to Approved and duplicate approval was disabled. |
 
 ## Covered business rules
 

@@ -10,6 +10,6 @@ This index distinguishes recorded evidence from planned work.
 | Test | `test.md` | Domain tests and build passed; browser check limited. |
 | Review | `review.md` | Internal review recorded. |
 | Document | `../../README.md`, `../../AGENTS.md`, `../architecture.md` | Documented. |
-| Ship | `release.md` | Live deployment remains open. |
-| Automate | `../../.github/workflows/ci.yml` | CI configured; first remote run pending. |
+| Ship | `release.md` | Public GitHub Pages release verified. |
+| Automate | `../../.github/workflows/ci.yml`, `../../.github/workflows/pages.yml` | CI and deployment workflows have completed successfully. |
 
