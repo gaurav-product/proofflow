@@ -1,4 +1,4 @@
-import { EVENTS, addChange, approveProject, createProject, hasPendingChange, isApproved, projectStatus, recordDelivery, resolveChange } from './domain.js';
+import { EVENTS, addChange, approveProject, createProject, hasPendingChange, invoiceReadiness, isApproved, projectStatus, recordDelivery, resolveChange } from './domain.js';
 
 const storageKey = 'proofflow-projects-v1';
 let projects = loadProjects();
@@ -36,8 +36,10 @@ function renderDetail() {
   const deliveryExists = project.events.some((event) => event.type === EVENTS.deliveryRecorded);
   const approved = isApproved(project);
   const pendingChange = hasPendingChange(project);
+  const readiness = invoiceReadiness(project);
   detail.innerHTML = `<section class="detail-header"><div><p class="eyebrow">Shared project record</p><h2>${escapeHtml(project.title)}</h2><p class="muted">For ${escapeHtml(project.client)}</p></div><span class="badge ${status.tone}">${status.label}</span></section>
     <section class="scope"><h3>Agreed scope</h3><p>${escapeHtml(project.scope)}</p><div class="milestone"><span>Current milestone</span><strong>${escapeHtml(project.milestone)}</strong></div></section>
+    <section class="readiness ${readiness.ready ? 'ready' : ''}"><div><p class="eyebrow">Before you invoice</p><h3>${readiness.label}</h3><p>${readiness.ready ? 'Your local record includes a delivery and a recorded decision.' : 'Complete these record checks before you start a payment follow-up:'}</p></div>${readiness.ready ? '<span class="check">✓</span>' : `<ul>${readiness.blockers.map((blocker) => `<li>${escapeHtml(blocker)}</li>`).join('')}</ul>`}<small>This is a workflow check, not payment, tax, or legal advice.</small></section>
     <section class="actions" aria-label="Record an update"><h3>Record the next fact</h3><div class="action-grid"><button data-action="change" ${approved ? 'disabled' : ''}>Log a change</button><button data-action="resolve" ${!pendingChange || approved ? 'disabled' : ''}>Resolve a change</button><button data-action="delivery" ${pendingChange || approved ? 'disabled' : ''}>Record delivery</button><button class="approve" data-action="approve" ${!deliveryExists || pendingChange || approved ? 'disabled' : ''}>Record approval</button></div><p class="helper">${approved ? 'This prototype record is now closed. It makes no legal or payment claim.' : pendingChange ? 'Resolve the open change before delivery or approval can be recorded.' : 'Only record facts you are comfortable sharing with the client.'}</p></section>
     <section class="timeline"><h3>Timeline</h3><ol>${[...project.events].reverse().map((event) => `<li><div><strong>${eventLabel(event.type)}</strong><time>${formatDate(event.at)}</time><p>${escapeHtml(event.note)}</p></div></li>`).join('')}</ol></section>`;
   detail.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('click', () => openAction(button.dataset.action)));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EVENTS, addChange, approveProject, createProject, projectStatus, recordDelivery, resolveChange } from '../src/domain.ts';
+import { EVENTS, addChange, approveProject, createProject, invoiceReadiness, projectStatus, recordDelivery, resolveChange } from '../src/domain.ts';
 
 const input = { title: 'Landing page', client: 'Aster', scope: 'One page and a revision round.', milestone: 'Copy approval' };
 
@@ -54,4 +54,16 @@ test('does not add blank timeline facts', () => {
   const { project } = createProject(input);
   assert.equal(addChange(project, '   ').error, 'Describe the requested change before saving it.');
   assert.equal(recordDelivery(project, '').error, 'Describe what was delivered.');
+});
+
+test('makes invoice readiness explainable rather than scoring payment risk', () => {
+  const { project } = createProject(input);
+  assert.deepEqual(invoiceReadiness(project), {
+    ready: false,
+    label: 'Record incomplete',
+    blockers: ['Record what was delivered.', 'Record the decision on the delivered milestone.']
+  });
+  recordDelivery(project, 'Preview shared.');
+  approveProject(project, 'Milestone decision recorded.');
+  assert.deepEqual(invoiceReadiness(project), { ready: true, label: 'Record ready', blockers: [] });
 });

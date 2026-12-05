@@ -81,3 +81,13 @@ export function hasPendingChange(project) {
     return pending;
   }, false);
 }
+
+export function invoiceReadiness(project) {
+  const blockers = [];
+  if (hasPendingChange(project)) blockers.push('Resolve the latest change request.');
+  if (!project.events.some((event) => event.type === EVENTS.deliveryRecorded)) blockers.push('Record what was delivered.');
+  if (!isApproved(project)) blockers.push('Record the decision on the delivered milestone.');
+  return blockers.length
+    ? { ready: false, label: 'Record incomplete', blockers }
+    : { ready: true, label: 'Record ready', blockers: [] };
+}

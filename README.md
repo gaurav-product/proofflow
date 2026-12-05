@@ -27,7 +27,7 @@ When GitHub Pages is enabled for this repository, the same verified build is dep
 
 ## Current prototype boundary
 
-The prototype supports one project timeline: create a scope record, log and resolve a change, record delivery, and then record a client confirmation. It does not send messages, accept payments, collect personal data, claim legal enforceability, or share data with external services.
+The prototype supports one project timeline: create a scope record, log and resolve a change, record delivery, and use an explainable invoice-readiness check before following up. It does not send messages, accept payments, collect personal data, claim legal enforceability, or share data with external services.
 
 ## Proposed user journey
 
