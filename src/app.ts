@@ -1,4 +1,4 @@
-import { EVENTS, addChange, approveProject, createProject, hasPendingChange, invoiceReadiness, isApproved, projectStatus, recordDelivery, resolveChange } from './domain.js';
+import { EVENTS, addChange, approveProject, createProject, hasCurrentDelivery, hasPendingChange, invoiceReadiness, isApproved, projectStatus, recordDelivery, resolveChange } from './domain.js';
 
 const storageKey = 'proofflow-projects-v1';
 let projects = loadProjects();
@@ -33,7 +33,7 @@ function renderDetail() {
     return;
   }
   const status = projectStatus(project);
-  const deliveryExists = project.events.some((event) => event.type === EVENTS.deliveryRecorded);
+  const deliveryExists = hasCurrentDelivery(project);
   const approved = isApproved(project);
   const pendingChange = hasPendingChange(project);
   const readiness = invoiceReadiness(project);
@@ -57,6 +57,7 @@ function openAction(action) {
 }
 
 document.querySelector('#new-project-form').addEventListener('submit', (event) => {
+  if (event.submitter?.value === 'cancel') return;
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const result = createProject(Object.fromEntries(form));
@@ -65,6 +66,7 @@ document.querySelector('#new-project-form').addEventListener('submit', (event) =
   projects.unshift(result.project); selectedId = result.project.id; save(); event.currentTarget.reset(); document.querySelector('#new-project').close(); toast('Project record created.', 'success'); render();
 });
 document.querySelector('#action-form').addEventListener('submit', (event) => {
+  if (event.submitter?.value === 'cancel') return;
   event.preventDefault(); const form = event.currentTarget; const note = new FormData(form).get('note'); const project = selected(); const action = form.dataset.action;
   const result = action === 'change' ? addChange(project, note) : action === 'resolve' ? resolveChange(project, note) : action === 'delivery' ? recordDelivery(project, note) : approveProject(project, note || undefined);
   const error = document.querySelector('#action-error');
@@ -73,11 +75,10 @@ document.querySelector('#action-form').addEventListener('submit', (event) => {
 });
 document.querySelector('#open-new-project').addEventListener('click', () => document.querySelector('#new-project').showModal());
 document.querySelector('#load-demo').addEventListener('click', () => {
-  if (projects.length && !window.confirm('Replace saved local demo records with a fresh demo?')) return;
   const result = createProject({ title: 'Website refresh', client: 'Northstar Studio', scope: 'Refresh the homepage, services page and mobile navigation. Two revision rounds included.', milestone: 'Homepage design review' }, '2026-12-05T09:00:00.000Z');
   addChange(result.project, 'Please add a testimonials section to the homepage.', '2026-12-05T10:30:00.000Z');
   resolveChange(result.project, 'Added as a separate section; content to be supplied by the client.', '2026-12-05T11:00:00.000Z');
-  projects = [result.project]; selectedId = result.project.id; save(); toast('Loaded safe demonstration data.', 'success'); render();
+  projects.unshift(result.project); selectedId = result.project.id; save(); toast('Loaded safe demonstration data.', 'success'); render();
 });
 document.querySelector('#clear-local').addEventListener('click', () => { if (!window.confirm('Clear all ProofFlow records stored in this browser?')) return; projects = []; selectedId = null; save(); toast('Local records cleared.'); render(); });
 render();

@@ -33,6 +33,7 @@ export function createProject(input, now = new Date().toISOString()) {
 
 export function addChange(project, request, now = new Date().toISOString()) {
   if (isApproved(project)) return { error: 'This project is approved and its record is closed.' };
+  if (hasPendingChange(project)) return { error: 'Resolve the open change before recording another.' };
   if (!request?.trim()) return { error: 'Describe the requested change before saving it.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.changeRequested, at: now, note: request.trim() });
   return { project };
@@ -57,7 +58,7 @@ export function recordDelivery(project, note, now = new Date().toISOString()) {
 export function approveProject(project, note = 'Client confirmed the delivered milestone.', now = new Date().toISOString()) {
   if (isApproved(project)) return { error: 'This project is already approved.' };
   if (hasPendingChange(project)) return { error: 'Resolve the open change request before recording approval.' };
-  if (!project.events.some((event) => event.type === EVENTS.deliveryRecorded)) return { error: 'Record delivery before confirming approval.' };
+  if (!hasCurrentDelivery(project)) return { error: 'Record delivery after the latest change before confirming approval.' };
   project.events.push({ id: `ev-${crypto.randomUUID()}`, type: EVENTS.approved, at: now, note });
   return { project };
 }
@@ -66,7 +67,7 @@ export function projectStatus(project) {
   const eventTypes = project.events.map((event) => event.type);
   if (isApproved(project)) return { label: 'Approved', tone: 'success' };
   if (hasPendingChange(project)) return { label: 'Change needs a decision', tone: 'attention' };
-  if (eventTypes.includes(EVENTS.deliveryRecorded)) return { label: 'Awaiting approval', tone: 'warning' };
+  if (hasCurrentDelivery(project)) return { label: 'Awaiting approval', tone: 'warning' };
   return { label: 'Scope recorded', tone: 'neutral' };
 }
 
@@ -82,10 +83,19 @@ export function hasPendingChange(project) {
   }, false);
 }
 
+export function hasCurrentDelivery(project) {
+  let delivered = false;
+  for (const event of project.events) {
+    if (event.type === EVENTS.changeRequested) delivered = false;
+    if (event.type === EVENTS.deliveryRecorded) delivered = true;
+  }
+  return delivered;
+}
+
 export function invoiceReadiness(project) {
   const blockers = [];
   if (hasPendingChange(project)) blockers.push('Resolve the latest change request.');
-  if (!project.events.some((event) => event.type === EVENTS.deliveryRecorded)) blockers.push('Record what was delivered.');
+  if (!hasCurrentDelivery(project)) blockers.push('Record delivery after the latest change.');
   if (!isApproved(project)) blockers.push('Record the decision on the delivered milestone.');
   return blockers.length
     ? { ready: false, label: 'Record incomplete', blockers }

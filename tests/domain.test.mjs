@@ -20,7 +20,7 @@ test('rejects incomplete project records', () => {
 
 test('requires delivery before approval and records a valid end-to-end journey', () => {
   const { project } = createProject(input, '2026-12-05T09:00:00.000Z');
-  assert.equal(approveProject(project).error, 'Record delivery before confirming approval.');
+  assert.equal(approveProject(project).error, 'Record delivery after the latest change before confirming approval.');
   addChange(project, 'Add a case-study panel.', '2026-12-05T10:00:00.000Z');
   assert.equal(projectStatus(project).label, 'Change needs a decision');
   resolveChange(project, 'Approved as an additional section.', '2026-12-05T10:15:00.000Z');
@@ -61,9 +61,21 @@ test('makes invoice readiness explainable rather than scoring payment risk', () 
   assert.deepEqual(invoiceReadiness(project), {
     ready: false,
     label: 'Record incomplete',
-    blockers: ['Record what was delivered.', 'Record the decision on the delivered milestone.']
+    blockers: ['Record delivery after the latest change.', 'Record the decision on the delivered milestone.']
   });
   recordDelivery(project, 'Preview shared.');
   approveProject(project, 'Milestone decision recorded.');
   assert.deepEqual(invoiceReadiness(project), { ready: true, label: 'Record ready', blockers: [] });
+});
+
+test('requires a new delivery after a change and prevents overlapping changes', () => {
+  const { project } = createProject(input);
+  recordDelivery(project, 'First delivery.');
+  addChange(project, 'Change the scope.');
+  assert.ok(addChange(project, 'Another change.').error);
+  resolveChange(project, 'Agreed.');
+  assert.equal(projectStatus(project).label, 'Scope recorded');
+  assert.ok(approveProject(project).error);
+  recordDelivery(project, 'Updated delivery.');
+  assert.ok(approveProject(project).project);
 });

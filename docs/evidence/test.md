@@ -1,5 +1,9 @@
 # Test evidence
 
+## Latest local review
+
+`npm test`: 8 tests passed, 0 failed. `npm run build`: passed. The added regression verifies that a later change invalidates earlier delivery and that overlapping open changes are rejected. Dialog cancellation and non-destructive demo loading still need browser verification on the updated release.
+
 ## Automated checks — 5 December 2026
 
 | Check | Result | Evidence |

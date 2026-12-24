@@ -31,8 +31,8 @@ The prototype supports one project timeline: create a scope record, log and reso
 
 ## Proposed user journey
 
-1. A provider creates a project with scope, milestones, and payment terms.
-2. The client opens a clear approval page and approves or requests a change.
+1. A provider creates a project with scope and one milestone.
+2. A future version could let the client open an approval page and respond; the current prototype has no sharing or client authentication.
 3. The provider records delivery evidence for a milestone.
 4. The client confirms acceptance.
 5. Both parties can refer to one project timeline before payment follow-up.

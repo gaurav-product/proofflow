@@ -1,5 +1,9 @@
 # Review evidence
 
+## Latest review
+
+The review found that an old delivery could be approved after a later change, multiple unresolved changes could be collapsed into one decision, demo loading replaced saved records, and dialog cancellation could trigger form validation. The implementation now requires delivery after the latest change, limits open changes to one, adds demo records without replacing existing projects, and allows cancellation without validation. Automated regression coverage was added for the workflow rules. A browser retest of these interface changes remains outstanding.
+
 ## Internal review — 5 December 2026
 
 ### Findings addressed
