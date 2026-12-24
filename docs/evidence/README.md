@@ -7,11 +7,11 @@ This index distinguishes recorded evidence from planned work. ProofFlow is a res
 | Understand | `../research/discovery-protocol.md`, `../research/desk-research.md`, `../research/recruitment-kit.md` | Recruitment underway; no invented interview findings. |
 | Plan | `../product-charter.md`, `../roadmap.md`, `../architecture.md` | Documented. |
 | Build | `build.md` | Validation prototype implemented. |
-| Test | `test.md` | Domain tests and build recorded; latest browser retest outstanding. |
+| Test | `test.md` | Domain tests, build, and browser journey recorded. |
 | Review | `review.md` | Internal review recorded. |
 | Document | `../../README.md`, `../../AGENTS.md`, `../architecture.md` | Documented. |
 | Ship | `release.md` | Public GitHub Pages release verified. |
-| Automate | `../../.github/workflows/ci.yml`, `../../.github/workflows/pages.yml` | Workflows configured; latest run must be checked after publication. |
+| Automate | `../../.github/workflows/ci.yml`, `../../.github/workflows/pages.yml` | Verification and deployment passed for commit `6d4cdc7`; later runs require their own check. |
 
 ## Codex usage and limitations
 

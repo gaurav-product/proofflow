@@ -2,7 +2,9 @@
 
 ## Latest local review
 
-`npm test`: 8 tests passed, 0 failed. `npm run build`: passed. The added regression verifies that a later change invalidates earlier delivery and that overlapping open changes are rejected. Dialog cancellation and non-destructive demo loading still need browser verification on the updated release.
+`npm test`: 8 tests passed, 0 failed. `npm run build`: passed. The added regression verifies that a later change invalidates earlier delivery and that overlapping open changes are rejected.
+
+On the public deployment of commit `6d4cdc7`, a browser check using demonstration data confirmed: both empty dialogs cancel; loading a second demo preserves the first; delivery enables approval; a later change blocks delivery and approval; resolving it requires a fresh delivery; and approval closes the record. The check identified that the change button was still enabled during an open change; the subsequent source change disables it. This was an internal check, not a participant usability session.
 
 ## Automated checks — 5 December 2026
 
